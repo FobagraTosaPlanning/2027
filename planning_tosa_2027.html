@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="isabelle.nani@fobagra.net">
+<title>TOSA DigComp à BXL – Planning 2027</title>
+<style>
+:root {
+  --rose:#F495DB; --rose-fonce:#EF6BCC; --sapiens:#95ABF4;
+  --atelier:#95F4AE; --fobagra:#F4DE95; --texte:#252525;
+  --gris:#666; --fond:#f5f5f5; --blanc:#fff; --bordure:#ddd;
+  --arrondi:16px; --bleu:#286090;
+}
+*{box-sizing:border-box}
+body{margin:0;font:1rem/1.5 Arial,Helvetica,sans-serif;background:var(--fond);color:var(--texte)}
+main{width:min(1100px,92%);margin:auto;padding:2rem 0 4rem}
+h1,h2,p{margin-top:0}
+.intro{padding:2rem;margin-bottom:1.5rem;border-radius:var(--arrondi);background:var(--rose);text-align:center}
+.intro h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.1;margin-bottom:1.5rem}
+.etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.etape{padding:.8rem;border-radius:10px;background:#ffffff26;font-weight:700}
+.lien-programme{margin:1rem 0 0;padding:.8rem 1rem;background:#f0f7ff;border-left:4px solid #2878b5;border-radius:6px}
+.lien-programme a{color:#185b91;font-weight:600}
+.formations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.card{overflow:hidden;background:var(--blanc);border:1px solid var(--bordure);border-radius:var(--arrondi);box-shadow:0 4px 15px #00000014}
+.card-header{padding:1.2rem;color:var(--texte)}
+.card-header h2{margin-bottom:.2rem;font-size:1.35rem}
+.card-header p{margin-bottom:0;text-align:right;opacity:.95}
+.sapiens .card-header{background:var(--sapiens)}
+.atelier .card-header{background:var(--atelier)}
+.fobagra .card-header{background:var(--fobagra)}
+.card-content{padding:1.25rem}
+.info{margin-bottom:1.1rem}
+.info:last-child{margin-bottom:0}
+.seance-info{background:#eaf3fb;border-left:4px solid #286090;padding:12px;border-radius:4px;margin:12px 0}
+.seance-info strong{color:#286090}
+.label{display:block;margin-bottom:.25rem;color:var(--gris);font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.value{font-size:1.05rem;font-weight:700}
+.dates{display:flex;flex-direction:column;gap:.25rem}
+.memo{margin-top:1.1rem;padding:1rem;border-radius:10px;background:#f1f1f1;font-weight:700}
+.memo strong{display:block;margin-top:.25rem;font-size:1rem}
+.statut{display:inline-block;margin-top:.65rem;padding:.3rem .7rem;border-radius:999px;background:#eef1fc;color:#344b8a;font-size:.8rem;font-weight:700}
+.statut.hc{background:#e9f6ec;color:#246b38}
+.statut.conge{background:#fff3d8;color:#795600}
+.essentiel{margin-top:1.5rem;padding:1.5rem;background:var(--blanc);border:1px solid var(--bordure);border-radius:var(--arrondi)}
+.essentiel h2{margin-bottom:1rem;color:var(--rose-fonce)}
+.memo-table{width:100%;border-collapse:collapse}
+.memo-table th,.memo-table td{padding:.8rem;border-bottom:1px solid var(--bordure);text-align:left}
+.memo-table th{background:#f1f1f1}
+.memo-rapide{margin-top:1.5rem;padding:1.5rem;border-radius:var(--arrondi);background:var(--texte);color:white}
+.memo-rapide h2{margin-bottom:1rem}
+.ligne-memo{display:flex;align-items:center;gap:.75rem;padding:.7rem 0;border-bottom:1px solid #ffffff33;font-weight:700}
+.ligne-memo:last-child{border-bottom:0}
+.couleur{font-size:1.3rem}
+.partners{margin-top:2rem;padding:1.25rem 1.5rem;background:#fafafa;border:1px solid #e5e5e5;border-radius:var(--arrondi);color:var(--gris)}
+.partners-intro{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #e5e5e5}
+.partners-intro h2{margin-bottom:.25rem;color:var(--rose-fonce);font-size:1.15rem}
+.partner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.partner{background:white;border:1px solid #e5e5e5;border-radius:8px;overflow:hidden}
+.partner h3{margin:0;padding:.75rem 1rem;background:#f1f1f1;font-size:1rem;color:var(--texte)}
+.partner p{margin:0;padding:.8rem 1rem;font-size:.9rem}
+footer{color:gray;font-size:.7em;text-align:center;padding:1rem}
+@media(max-width:850px){.etapes{grid-template-columns:repeat(2,minmax(0,1fr))}.formations{grid-template-columns:1fr}}
+@media(max-width:550px){main{width:94%;padding-top:1rem}.intro{padding:1.3rem}.intro h1{font-size:1.8rem}.etapes{grid-template-columns:1fr}.memo-table th,.memo-table td{padding:.55rem .35rem;font-size:.85rem}}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ html,body{margin:0!important;padding:0!important;width:100%;background:white!important;font-size:10pt;line-height:1.3}
+ main{width:100%!important;margin:0!important;padding:0!important}
+ .intro{padding:5mm!important;margin-bottom:4mm!important}
+ .formations{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:4mm!important;align-items:start}
+ .card,.intro,.formations{break-inside:avoid;page-break-inside:avoid}
+ .card-header{padding:3mm!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .card-content{padding:3mm!important}
+ .essentiel,.memo-rapide{display:none}
+ .partners{break-before:page}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+<h1>🧭 Je choisis mon lieu de formation</h1>
+<h2>TOSA DigComp – compétences numériques de base · Planning 2027</h2>
+<div class="etapes">
+<div class="etape">👉 1. Où ?</div>
+<div class="etape">👉 2. Quand est la séance d’info ?</div>
+<div class="etape">👉 3. Quand commence la formation ?</div>
+<div class="etape">👉 4. Quels jours ?</div>
+</div>
+<p class="lien-programme"><a href="https://www.bruxellesformation.brussels/catalogue-de-formations/parcours-dinitiation-bureautique-et-certification-tosa/" target="_blank" rel="noopener noreferrer">Consulter le programme de la formation ↗</a></p>
+</section>
+
+<section class="formations">
+<article class="card sapiens">
+<header class="card-header"><h2>🔵 EPN SAPIENS · 27-1</h2><p>SAINT-JOSSE</p></header>
+<div class="card-content">
+<div class="info"><span class="label">📍 Adresse</span><div class="value">Rue du Mérinos 1b</div></div>
+<div class="seance-info"><span class="label">ℹ️ Séances d'information</span><div class="dates value"><span>8, 11 et 15 janvier 2027</span></div></div>
+<div class="info"><span class="label">🎓 Formation</span><div class="value">29 janvier → 21 avril 2027</div></div>
+<div class="info"><span class="label">🎓 Certification</span><div class="value">23 avril 2027 (vendredi)</div></div>
+<div class="info"><span class="label">📅 Jours</span><div class="value">Mercredi + Vendredi</div></div>
+<div class="info"><span class="label">🕘 Horaire</span><div class="value">9h – 12h</div></div>
+<span class="statut hc">HC – Hors congé scolaire FWB</span>
+<div class="memo">🧠 À retenir :<strong>SAPIENS = mercredi + vendredi</strong></div>
+</div></article>
+<!--
+<article class="card atelier">
+<header class="card-header"><h2>🟢 ATELIER DU WEB · 27-1</h2><p>SAINT-GILLES</p></header>
+<div class="card-content">
+<div class="info"><span class="label">📍 Adresse</span><div class="value">Rue du Fort 37</div></div>
+<div class="seance-info"><span class="label">ℹ️ Séances d'information</span><div class="dates value"><span>21 et 25 janvier, 1er février 2027</span></div></div>
+<div class="info"><span class="label">🎓 Formation</span><div class="value">15 février → 15 avril 2027</div></div>
+<div class="info"><span class="label">🎓 Certification</span><div class="value">16 avril 2027 (vendredi)</div></div>
+<div class="info"><span class="label">📅 Jours</span><div class="value">Lundi + Mardi + Jeudi</div></div>
+<div class="info"><span class="label">🕘 Horaire</span><div class="value">9h30 – 12h30</div></div>
+<span class="statut hc">HC – Hors congé scolaire FWB</span>
+<div class="memo">🧠 À retenir :<strong>ATELIER DU WEB = lundi + mardi + jeudi</strong></div>
+</div></article>
+-->
+<article class="card fobagra">
+<header class="card-header"><h2>🟡 FOBAGRA · B3 27-1</h2><p>SAINT-JOSSE</p></header>
+<div class="card-content">
+<div class="info"><span class="label">📍 Adresse</span><div class="value">Rue du Méridien 20</div></div>
+<div class="seance-info"><span class="label">ℹ️ Séances d'information</span><div class="dates value"><span>11, 16 et 18 mars 2027</span></div></div>
+<div class="info"><span class="label">🎓 Formation</span><div class="value">8 avril → 17 juin 2027</div></div>
+<div class="info"><span class="label">🎓 Certification</span><div class="value">18 juin 2027 (vendredi)</div></div>
+<div class="info"><span class="label">📅 Jours</span><div class="value">Mardi + Jeudi</div></div>
+<div class="info"><span class="label">🕘 Horaire</span><div class="value">9h – 12h</div></div>
+<span class="statut hc">HC – Hors congé scolaire FWB</span>
+<div class="memo">🧠 À retenir :<strong>FOBAGRA = mardi + jeudi</strong></div>
+</div></article>
+
+<article class="card atelier">
+<header class="card-header"><h2>🟢 ATELIER DU WEB · 27-2</h2><p>SAINT-GILLES</p></header>
+<div class="card-content">
+<div class="info"><span class="label">📍 Adresse</span><div class="value">Rue du Fort 37</div></div>
+<div class="seance-info"><span class="label">ℹ️ Séances d'information</span><div class="dates value"><span>5, 12 et 19 avril 2027</span></div></div>
+<div class="info"><span class="label">🎓 Formation</span><div class="value">10 mai → 24 juin 2027</div></div>
+<div class="info"><span class="label">🎓 Certification</span><div class="value">28 juin 2027</div></div>
+<div class="info"><span class="label">📅 Jours</span><div class="value">Lundi + Mardi + Jeudi</div></div>
+<div class="info"><span class="label">🕘 Horaire</span><div class="value">9h30 – 12h30</div></div>
+<span class="statut hc">HC – Hors congé scolaire FWB</span>
+<div class="memo">🧠 À retenir :<strong>ATELIER DU WEB = lundi + mardi + jeudi</strong></div>
+</div></article>
+
+<article class="card sapiens">
+<header class="card-header"><h2>🔵 EPN SAPIENS · 27-2</h2><p>SAINT-JOSSE</p></header>
+<div class="card-content">
+<div class="info"><span class="label">📍 Adresse</span><div class="value">Rue du Mérinos 1b</div></div>
+<div class="seance-info"><span class="label">ℹ️ Séances d'information</span><div class="dates value"><span>6, 10 et 13 septembre 2027</span></div></div>
+<div class="info"><span class="label">🎓 Formation</span><div class="value">29 septembre → 8 décembre 2027</div></div>
+<div class="info"><span class="label">🎓 Certification</span><div class="value">10 décembre 2027</div></div>
+<div class="info"><span class="label">📅 Jours</span><div class="value">Mercredi + Vendredi</div></div>
+<div class="info"><span class="label">🕘 Horaire</span><div class="value">9h – 12h</div></div>
+<span class="statut conge">Pendant congé scolaire FWB – à confirmer</span>
+<div class="memo">🧠 À retenir :<strong>SAPIENS = mercredi + vendredi</strong></div>
+</div></article>
+
+<article class="card atelier">
+<header class="card-header"><h2>🟢 ATELIER DU WEB · 27-3</h2><p>SAINT-GILLES</p></header>
+<div class="card-content">
+<div class="info"><span class="label">📍 Adresse</span><div class="value">Rue du Fort 37</div></div>
+<div class="seance-info"><span class="label">ℹ️ Séances d'information</span><div class="dates value"><span>6, 13 et 20 septembre 2027</span></div></div>
+<div class="info"><span class="label">🎓 Formation</span><div class="value">11 octobre → 9 décembre 2027</div></div>
+<div class="info"><span class="label">🎓 Certification</span><div class="value">10 décembre 2027</div></div>
+<div class="info"><span class="label">📅 Jours</span><div class="value">Lundi + Mardi + Jeudi</div></div>
+<div class="info"><span class="label">🕘 Horaire</span><div class="value">9h30 – 12h30</div></div>
+<span class="statut hc">HC – Hors congé scolaire FWB</span>
+<div class="memo">🧠 À retenir :<strong>ATELIER DU WEB = lundi + mardi + jeudi</strong></div>
+</div></article>
+</section>
+
+<section class="essentiel">
+<h2>🧩 Je retiens l’essentiel</h2>
+<table class="memo-table">
+<thead><tr><th>🏫 Lieu</th><th>📅 Jours</th><th>🕘 Horaire</th></tr></thead>
+<tbody>
+<tr><td>🔵 Sapiens</td><td>Mercredi + Vendredi</td><td>9h – 12h</td></tr>
+<tr><td>🟢 Atelier du Web</td><td>Lundi + Mardi + Jeudi</td><td>9h30 – 12h30</td></tr>
+<tr><td>🟡 Fobagra – B3</td><td>Mardi + Jeudi</td><td>9h – 12h</td></tr>
+</tbody></table>
+<p style="margin:1rem 0 0"><strong>HC</strong> = hors congé scolaire de la Fédération Wallonie-Bruxelles (FWB). La session Sapiens 27-2 est indiquée « pendant congé scolaire FWB » sous réserve de confirmation.</p>
+</section>
+
+<section class="memo-rapide">
+<h2>🎯 Mémo 2027</h2>
+<div class="ligne-memo"><span class="couleur">🔵</span><span>SAPIENS (Matin) → MER / VEN</span></div>
+<div class="ligne-memo"><span class="couleur">🟢</span><span>ATELIER DU WEB (Matin) → LUN / MAR / JEU</span></div>
+<div class="ligne-memo"><span class="couleur">🟡</span><span>FOBAGRA – B3 (Matin) → MAR / JEU</span></div>
+</section>
+
+<section class="partners">
+<div class="partners-intro"><h2>🤝 Bon à savoir</h2><p>Cette formation est également organisée par plusieurs partenaires :</p></div>
+<div class="partner-grid">
+<div class="partner"><h3><a href="https://www.bruxellesformation.brussels/catalogue-de-formations/parcours-dinitiation-bureautique-et-certification-tosa/" target="_blank" rel="noopener noreferrer">BRUXELLES FORMATION</a> – Bruxelles</h3><p>📍 Boulevard Bischoffsheim N°22-25<br>🎓 Formations organisées régulièrement tout au long de l’année.<br>📅 Mardi + Mercredi + Jeudi + Vendredi<br>🕘 Matin : 9h – 12h30 ou après-midi : 13h – 16h30</p></div>
+<div class="partner"><h3>CEFAID – Saint-Gilles</h3><p>📍 Avenue du Parc, 89</p></div>
+<div class="partner"><h3>Arc – Bruxelles</h3><p>📍 Rue de l’Association 20</p></div>
+<div class="partner"><h3>Koekeltech – Koekelberg</h3><p>📍 114 rue de l’Église Sainte-Anne</p></div>
+<div class="partner"><h3>Maks – Anderlecht</h3><p>📍 Rue Georges Moreau 110</p></div>
+</div>
+</section>
+</main>
+<footer><em><a href="https://fobagra.net/" target="_blank" rel="noopener noreferrer" title="FOBAGRA a.s.b.l.">FOBAGRA</a> a.s.b.l. © 2027</em></footer>
+</body>
+</html>
